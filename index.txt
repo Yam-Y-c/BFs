@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallel Fate: Mirror</title>
+    <style>
+        :root {
+            --ajun-color: #fff9e6; /* 연한 노랑 */
+            --ajun-accent: #f1c40f; /* 금안 포인트 */
+            --ian-color: #1a1a1a; /* 검정 */
+            --ian-accent: #e74c3c; /* 붉은 포인트 */
+        }
+
+        body, html { margin: 0; padding: 0; overflow: hidden; font-family: 'serif'; background: #000; }
+
+        /* 거울 깨짐 레이어 */
+        #mirror-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px);
+            z-index: 100; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: opacity 0.8s ease;
+        }
+        #mirror-overlay.shattered { opacity: 0; pointer-events: none; }
+        .mirror-text { color: white; font-size: 2rem; letter-spacing: 5px; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+        /* 메인 선택 화면 */
+        .container { display: flex; width: 100vw; height: 100vh; }
+        
+        .side {
+            flex: 1; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; transition: all 0.5s ease; position: relative;
+            cursor: pointer; text-decoration: none;
+        }
+
+        /* 윤이준(A) 스타일 */
+        .ajun { background-color: var(--ajun-color); color: #333; border-right: 1px solid rgba(0,0,0,0.1); }
+        .ajun:hover { flex: 1.5; background-color: #fff; }
+        .ajun h2 { color: var(--ajun-accent); font-size: 3rem; margin-bottom: 10px; }
+
+        /* 이안(B) 스타일 */
+        .ian { background-color: var(--ian-color); color: #ddd; }
+        .ian:hover { flex: 1.5; background-color: #000; }
+        .ian h2 { color: var(--ian-accent); font-size: 3rem; margin-bottom: 10px; }
+
+        .profile-summary { text-align: center; padding: 20px; opacity: 0; transition: 0.5s; }
+        .side:hover .profile-summary { opacity: 1; }
+
+        /* 깨진 유리 조각 애니메이션 (간단 구현) */
+        .shard {
+            position: absolute; background: rgba(255,255,255,0.2);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation: fall 1s forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mirror-overlay" onclick="shatterMirror()">
+        <div class="mirror-text">운명의 거울을 깨뜨리세요</div>
+    </div>
+
+    <div class="container">
+        <div class="side ajun">
+            <h2>윤이준</h2>
+            <div class="profile-summary">
+                <p><strong>핵심기제:</strong> 반동형성</p>
+                <p><strong>분위기:</strong> 정갈한 비누향, 성자적 어법</p>
+                <p>"네가 감기라도 걸리면 내 마음이 너무 아플 것 같아."</p>
+            </div>
+        </div>
+
+        <div class="side ian">
+            <h2>이안</h2>
+            <div class="profile-summary">
+                <p><strong>핵심기제:</strong> 탈억제</p>
+                <p><strong>분위기:</strong> 매캐한 담배 연기, 거친 소유욕</p>
+                <p>"이딴 가짜 새장 속에 박제돼서 썩고 싶어?"</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function shatterMirror() {
+            const overlay = document.getElementById('mirror-overlay');
+            
+            // 유리 조각 생성 효과
+            for (let i = 0; i < 30; i++) {
+                const shard = document.createElement('div');
+                shard.classList.add('shard');
+                shard.style.left = Math.random() * 100 + 'vw';
+                shard.style.top = Math.random() * 100 + 'vh';
+                shard.style.width = Math.random() * 50 + 20 + 'px';
+                shard.style.height = Math.random() * 50 + 20 + 'px';
+                document.body.appendChild(shard);
+                
+                setTimeout(() => shard.remove(), 1000);
+            }
+
+            overlay.classList.add('shattered');
+        }
+    </script>
+</body>
+</html>
